@@ -3,8 +3,23 @@
    xmlns:cargo="https://example.org/sma/cargo#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 >
-  <rdf:Description rdf:about="https://example.org/sma/cargo#tMax">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  <rdf:Description rdf:about="https://example.org/sma/cargo#bananas">
+    <rdf:type rdf:resource="https://example.org/sma/cargo#Cargo"/>
+    <cargo:tMin rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.0</cargo:tMin>
+    <cargo:tMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</cargo:tMax>
+    <cargo:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</cargo:weight>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/sma/cargo#frozen_fish">
+    <rdf:type rdf:resource="https://example.org/sma/cargo#Cargo"/>
+    <cargo:tMin rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-25.0</cargo:tMin>
+    <cargo:tMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-18.0</cargo:tMax>
+    <cargo:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</cargo:weight>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/sma/cargo#apples">
+    <rdf:type rdf:resource="https://example.org/sma/cargo#Cargo"/>
+    <cargo:tMin rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</cargo:tMin>
+    <cargo:tMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</cargo:tMax>
+    <cargo:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</cargo:weight>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/sma/cargo#frozen_meat">
     <rdf:type rdf:resource="https://example.org/sma/cargo#Cargo"/>
@@ -15,23 +30,8 @@
   <rdf:Description rdf:about="https://example.org/sma/cargo#Cargo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/sma/cargo#frozen_fish">
-    <rdf:type rdf:resource="https://example.org/sma/cargo#Cargo"/>
-    <cargo:tMin rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-25.0</cargo:tMin>
-    <cargo:tMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-18.0</cargo:tMax>
-    <cargo:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</cargo:weight>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/sma/cargo#bananas">
-    <rdf:type rdf:resource="https://example.org/sma/cargo#Cargo"/>
-    <cargo:tMin rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.0</cargo:tMin>
-    <cargo:tMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</cargo:tMax>
-    <cargo:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</cargo:weight>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/sma/cargo#apples">
-    <rdf:type rdf:resource="https://example.org/sma/cargo#Cargo"/>
-    <cargo:tMin rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</cargo:tMin>
-    <cargo:tMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</cargo:tMax>
-    <cargo:weight rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</cargo:weight>
+  <rdf:Description rdf:about="https://example.org/sma/cargo#Rule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/sma/cargo#tMin">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -39,7 +39,7 @@
   <rdf:Description rdf:about="https://example.org/sma/cargo#weight">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/sma/cargo#Rule">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  <rdf:Description rdf:about="https://example.org/sma/cargo#tMax">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
   </rdf:Description>
 </rdf:RDF>
