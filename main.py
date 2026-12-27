@@ -4,6 +4,9 @@ from agents.reefer_agent import ReeferAgent
 from agents.generator_agent import GeneratorAgent
 from agents.ship_energy_agent import ShipEnergyAgent
 from models.consensus_algorithm import ConsensusAlgorithm
+from simulation.io_cycle import (
+    build_devices, measure_all, apply_allocations
+)
 
 
 def main():
@@ -31,11 +34,15 @@ def main():
             for i in [1, 2]
         ]
 
+        devices = build_devices(reefers, connect)
+
         # 1. Récupération des connaissances
         for reefer in reefers:
             reefer.request_knowledge()
             kb.step()
             reefer.step()
+
+        measure_all(reefers, devices, 0)
 
         # 2. Annonce de la puissance disponible
         generator.step()
@@ -56,10 +63,9 @@ def main():
         print("Total power:", sum(allocations.values()), "kW")
 
         # 4. Application des décisions
-        ship.send_allocations(allocations, iteration=0)
+        apply_allocations(ship, reefers, devices, allocations, 0)
 
         for reefer in reefers:
-            reefer.step()
             print(
                 reefer.agent_id,
                 "| Power:", round(reefer.power, 2), "kW",

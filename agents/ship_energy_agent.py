@@ -52,7 +52,7 @@ class ShipEnergyAgent(Agent):
             if reefer_id not in self.reefer_ids or power < 0:
                 raise ValueError("Invalid allocation")
 
-            self.send(f"reefer/{reefer_id}/command",
+            self.send(f"reefer/{reefer_id}/allocation",
                       power, "kW", iteration)
 
     def step(self, timeout=5):

@@ -18,11 +18,15 @@ class ReeferAgent(UtilityAgent):
         self.power = 0
         self.model = ThermalModel()
         self.last_command = -1
+        self.last_measurement = -1
+        self.last_feedback = -1
 
         self.kb_topic = f"cargo/kb/response/{self.agent_id}"
 
         for topic in [self.kb_topic, "ship/energy/lambda",
-                      f"{self.prefix}/command"]:
+                      f"{self.prefix}/allocation",
+                      f"{self.prefix}/temperature",
+                      f"{self.prefix}/feedback"]:
             self.mqtt_client.subscribe(topic)
 
     def request_knowledge(self):
@@ -62,18 +66,26 @@ class ReeferAgent(UtilityAgent):
             demand = self.calculate_demand(value)
             self.send(f"{self.prefix}/demand", demand, "kW", iteration)
 
-        elif topic == f"{self.prefix}/command":
+
+        elif topic == f"{self.prefix}/temperature":
+            self.temperature = float(value)
+            self.last_measurement = iteration
+
+        elif topic == f"{self.prefix}/allocation":
             if iteration <= self.last_command:
                 return
 
-            self.apply_power(value)
+            self.send(
+                f"{self.prefix}/command",
+                value, "kW", iteration
+            )
+
             self.last_command = iteration
 
-            self.send(
-                f"{self.prefix}/feedback",
-                {
-                    "power_kw": self.power,
-                    "temperature_c": self.temperature
-                },
-                iteration=iteration
-            )
+        elif topic == f"{self.prefix}/feedback":
+            if iteration <= self.last_feedback:
+                return
+
+            self.power = value["power_kw"]
+            self.temperature = value["temperature_c"]
+            self.last_feedback = iteration

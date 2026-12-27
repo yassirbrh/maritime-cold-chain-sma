@@ -8,6 +8,9 @@ from agents.reefer_agent import ReeferAgent
 from agents.generator_agent import GeneratorAgent
 from agents.ship_energy_agent import ShipEnergyAgent
 from models.consensus_algorithm import ConsensusAlgorithm
+from simulation.io_cycle import (
+    build_devices, measure_all, apply_allocations
+)
 from models.strategies import (
     uncoordinated, nash, centralized_optimum
 )
@@ -100,6 +103,8 @@ def simulate(scenario, condition, steps):
             for i, (name, temp) in enumerate(cargo, 1)
         ]
 
+        devices = build_devices(reefers, connect)
+
         for reefer in reefers:
             reefer.request_knowledge()
             kb.step()
@@ -120,6 +125,7 @@ def simulate(scenario, condition, steps):
 
             wait_until(ship, lambda: len(ship.capacities) == 2)
             capacity = ship.total_power
+            measure_all(reefers, devices, tick)
 
             optimum = centralized_optimum(reefers, capacity)
             worst_nash = nash(reefers, capacity, worst=True)
@@ -156,10 +162,9 @@ def simulate(scenario, condition, steps):
             else:
                 allocations = optimum
 
-            ship.send_allocations(allocations, tick)
-
-            for reefer in reefers:
-                reefer.step()
+            apply_allocations(
+                ship, reefers, devices, allocations, tick
+            )
 
             wait_until(ship, lambda: len(ship.feedback) == 4)
 
