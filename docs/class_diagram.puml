@@ -1,0 +1,124 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Agent {
+    agent_id
+    send()
+    receive()
+    step()
+}
+
+abstract class UtilityAgent {
+    evaluate_utility()
+    select_best_action()
+}
+
+class ReeferAgent {
+    temperature
+    cargo_type
+    power
+    calculate_demand()
+}
+
+class GeneratorAgent {
+    available_power
+    status
+    fail()
+    restore()
+    report_capacity()
+}
+
+class ShipEnergyAgent {
+    lambda_price
+    total_power
+    demands
+    update_price()
+    send_allocations()
+}
+
+class CargoKBAgent {
+    step()
+}
+
+class UtilityFunction {
+    t_min
+    t_max
+    weight
+    cost
+    calculate()
+}
+
+class ThermalModel {
+    alpha
+    beta
+    predict()
+}
+
+class KnowledgeBase {
+    get_constraints()
+    thermal_status()
+}
+
+class CargoOntology <<RDF/OWL>>
+
+class Sensor {
+    publish_temperature()
+}
+
+class Actuator {
+    temperature
+    power
+    step()
+}
+
+class MqttClient {
+    publish()
+    subscribe()
+    receive()
+}
+
+class Message {
+    source
+    timestamp
+    iteration
+    value
+    unit
+}
+
+class ConsensusAlgorithm {
+    eta
+    max_iterations
+    solve()
+}
+
+class Game <<conceptual model>>
+
+class Strategy <<Python module>> {
+    uncoordinated()
+    nash()
+    centralized_optimum()
+}
+
+Agent <|-- UtilityAgent
+UtilityAgent <|-- ReeferAgent
+Agent <|-- GeneratorAgent
+Agent <|-- ShipEnergyAgent
+Agent <|-- CargoKBAgent
+
+Agent "1" --> "1" MqttClient
+UtilityAgent "1" --> "0..1" UtilityFunction
+UtilityFunction --> ThermalModel
+CargoKBAgent "1" --> "1" KnowledgeBase
+KnowledgeBase --> CargoOntology
+ReeferAgent "1" -- "1" Sensor : MQTT
+ReeferAgent "1" -- "1" Actuator : MQTT
+Sensor --> MqttClient
+Actuator --> MqttClient
+Actuator --> ThermalModel
+MqttClient ..> Message
+ShipEnergyAgent "1" -- "1..*" ReeferAgent
+ShipEnergyAgent "1" -- "1..*" GeneratorAgent
+ShipEnergyAgent ..> ConsensusAlgorithm
+Game ..> Strategy
+Game ..> ReeferAgent
+@enduml

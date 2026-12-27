@@ -1,0 +1,46 @@
+@startuml
+participant Sensor
+participant "MQTT Broker" as MQTT
+participant ReeferAgent
+participant CargoKBAgent
+participant GeneratorAgent
+participant ShipEnergyAgent
+participant Actuator
+
+group Knowledge initialization
+ReeferAgent -> MQTT : Cargo request
+MQTT -> CargoKBAgent : Request
+CargoKBAgent -> MQTT : Thermal constraints
+MQTT -> ReeferAgent : Constraints
+end
+
+Sensor -> MQTT : Temperature measurement
+MQTT -> ReeferAgent : Temperature
+ReeferAgent -> ReeferAgent : Update internal state
+
+GeneratorAgent -> MQTT : Available power
+MQTT -> ShipEnergyAgent : Capacity
+
+loop Price negotiation
+    ShipEnergyAgent -> MQTT : Lambda
+    MQTT -> ReeferAgent : Lambda
+    ReeferAgent -> ReeferAgent : Maximize utility
+    ReeferAgent -> MQTT : Power demand
+    MQTT -> ShipEnergyAgent : Demand
+    ShipEnergyAgent -> ShipEnergyAgent : Adjust price
+end
+
+alt Convergence or interpolation
+    ShipEnergyAgent -> ShipEnergyAgent : Validate allocation
+else Timeout
+    ShipEnergyAgent -> ShipEnergyAgent : Feasible fallback
+end
+
+ShipEnergyAgent -> MQTT : Allocation
+MQTT -> ReeferAgent : Allocation
+ReeferAgent -> MQTT : Power command
+MQTT -> Actuator : Apply power
+Actuator -> MQTT : Actual state
+MQTT -> ReeferAgent : Feedback
+MQTT -> ShipEnergyAgent : Feedback
+@enduml
