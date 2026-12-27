@@ -1,0 +1,29 @@
+@prefix cargo: <https://example.org/sma/cargo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+cargo:Cargo a owl:Class .
+cargo:Rule a owl:Class .
+
+cargo:tMin a owl:DatatypeProperty .
+cargo:tMax a owl:DatatypeProperty .
+cargo:weight a owl:DatatypeProperty .
+
+cargo:bananas a cargo:Cargo ;
+    cargo:tMin 13.0 ;
+    cargo:tMax 15.0 ;
+    cargo:weight 6 .
+
+cargo:apples a cargo:Cargo ;
+    cargo:tMin 0.0 ;
+    cargo:tMax 4.0 ;
+    cargo:weight 4 .
+
+cargo:frozen_meat a cargo:Cargo ;
+    cargo:tMin -22.0 ;
+    cargo:tMax -18.0 ;
+    cargo:weight 9 .
+
+cargo:frozen_fish a cargo:Cargo ;
+    cargo:tMin -25.0 ;
+    cargo:tMax -18.0 ;
+    cargo:weight 10 .

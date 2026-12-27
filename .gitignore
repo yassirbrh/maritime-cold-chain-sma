@@ -1,0 +1,14 @@
+
+.venv/
+.broker/
+__pycache__/
+*.pyc
+.env
+
+.venv/
+.broker/
+*.zip
+*.log
+__pycache__/
+*.pyc
+.env
